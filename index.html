@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vani ❤️ Best Friend Forever</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+
+body{
+  height:100vh;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* Card */
+.card{
+  background:#fff;
+  padding:25px;
+  border-radius:25px;
+  width:360px;
+  text-align:center;
+  box-shadow:0 25px 50px rgba(0,0,0,.3);
+  animation:zoom 1s ease;
+}
+@keyframes zoom{
+  from{transform:scale(.3);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+h1{color:#ff4d6d;margin-bottom:10px}
+
+/* Typing text */
+.glow{
+  color:#444;
+  font-size:15px;
+  line-height:1.6;
+  text-shadow:0 0 8px rgba(255,77,109,.4);
+  margin-bottom:10px;
+}
+
+/* Cat */
+.cat{
+  font-size:48px;
+  animation:dance .8s infinite alternate;
+}
+@keyframes dance{
+  from{transform:rotate(-10deg)}
+  to{transform:rotate(10deg)}
+}
+
+/* Buttons */
+button{
+  padding:12px 22px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d6d;
+  color:#fff;
+  font-size:15px;
+  cursor:pointer;
+  margin:5px;
+}
+button:active{transform:scale(.95)}
+
+/* Score */
+.score{
+  font-weight:bold;
+  color:#ff4d6d;
+  margin-top:5px;
+}
+
+/* Floating hearts bg */
+.bg-heart{
+  position:absolute;
+  font-size:20px;
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  from{transform:translateY(100vh);opacity:1}
+  to{transform:translateY(-10vh);opacity:0}
+}
+
+/* Tap hearts */
+.tap-heart{
+  position:absolute;
+  font-size:30px;
+  cursor:pointer;
+  animation:pop 1s linear forwards;
+}
+@keyframes pop{
+  0%{transform:scale(0)}
+  50%{transform:scale(1.2)}
+  100%{transform:scale(1);opacity:0}
+}
+
+/* Confetti */
+.confetti{
+  position:absolute;
+  width:8px;
+  height:8px;
+  animation:fall 3s linear infinite;
+}
+@keyframes fall{
+  from{transform:translateY(-10vh)}
+  to{transform:translateY(110vh)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Hey Vani ❤️</h1>
+
+  <p id="typingText" class="glow"></p>
+
+  <div class="cat">🐱💃</div>
+
+  <div class="score">💗 Score: <span id="score">0</span></div>
+
+  <button onclick="startGame()">❤️ Tap Hearts</button>
+  <button onclick="surprise()">🎉 Surprise</button>
+</div>
+
+<script>
+// Floating background hearts
+for(let i=0;i<25;i++){
+  let h=document.createElement("div");
+  h.className="bg-heart";
+  h.innerHTML="💖";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(Math.random()*3+4)+"s";
+  document.body.appendChild(h);
+}
+
+// Typing effect text
+const text = `
+Vani ❤️
+I am so lucky ki tum meri life mein aayi 🤍
+hamesa forver best se bhi best ban kr dikhaoga 🫂
+Main hamesha tumhare saath rahunga,
+har situation mein tumhe support karunga 💪✨
+
+You are my bestie forever ♾️
+Aur main hamesha tumhari respect karta rahuga  ❤️
+`;
+
+let i=0;
+const speed=40;
+const target=document.getElementById("typingText");
+
+function typeEffect(){
+  if(i<text.length){
+    target.innerHTML+=text.charAt(i)==="\n"?"<br>":text.charAt(i);
+    i++;
+    setTimeout(typeEffect,speed);
+  }
+}
+typeEffect();
+
+// Game
+let score=0;
+
+function startGame(){
+  for(let i=0;i<15;i++){
+    setTimeout(createHeart,i*300);
+  }
+}
+
+function createHeart(){
+  let heart=document.createElement("div");
+  heart.className="tap-heart";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*80+10+"vw";
+  heart.style.top=Math.random()*70+10+"vh";
+
+  heart.onclick=()=>{
+    score++;
+    document.getElementById("score").innerText=score;
+    heart.remove();
+  };
+
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),1000);
+}
+
+// Surprise
+function surprise(){
+  for(let i=0;i<60;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=
+      ["#ff4d6d","#ffd166","#06d6a0","#4d96ff"][Math.floor(Math.random()*4)];
+    c.style.animationDuration=(Math.random()*2+2)+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+  alert("Vani ❤️ Best Friends Forever ♾️");
+}
+</script>
+
+</body>
+</html>
